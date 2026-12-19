@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Banco24Horas – Portal do Parceiro</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        b24: {
+                            red:        '#DA291C',
+                            redDark:    '#B71C10',
+                            orange:     '#FF6900',
+                            darkBlue:   '#1C2B39',
+                            deepBlue:   '#131E28',
+                            text:       '#2E2E2D',
+                            textSoft:   '#6B7280',
+                            grayBg:     '#F5F5F5',
+                            grayBorder: '#E0E0E0',
+                            ok:         '#1E8E3E',
+                            err:        '#D93025',
+                            light:      '#FFF3E0',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Roboto', 'sans-serif'],
+                        heading: ['Bree Serif', 'serif'],
+                    },
+                    boxShadow: {
+                        'premium': '0 12px 40px rgba(0,0,0,.10)',
+                        'card': '0 2px 8px rgba(0,0,0,0.04)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        @font-face {
+            font-family: 'Banco24Horas';
+            src: url('https://www.banco24horas.com.br/fonts/Banco24Horas-Regular.woff2') format('woff2');
+            font-weight: 400; font-display: swap;
+        }
+        @font-face {
+            font-family: 'Banco24Horas';
+            src: url('https://www.banco24horas.com.br/fonts/Banco24Horas-Bold.woff2') format('woff2');
+            font-weight: 700; font-display: swap;
+        }
+
+        body {
+            font-family: 'Roboto', -apple-system, 'Segoe UI', sans-serif;
+            background-color: #f4f6f8;
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: none;
+        }
+
+        h1, h2, h3, .heading {
+            font-family: 'Bree Serif', 'Roboto', serif;
+            font-weight: 400;
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .app-container {
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            background-color: #FAFAFA;
+            height: 100dvh;
+            position: relative;
+            box-shadow: 0 0 30px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .main-content {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding-bottom: 96px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .view-section {
+            display: none;
+            animation: fadeSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .view-section.active { display: block; }
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #DA291C 0%, #FF6900 100%);
+            color: #fff;
+            font-weight: 700;
+            padding: 14px 24px;
+            border: none;
+            border-radius: 999px;
+            box-shadow: 0 8px 24px rgba(218,41,28,.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            font-size: 14px;
+            letter-spacing: .3px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: .2s;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(218,41,28,.45);
+        }
+        .btn-primary:active { transform: translateY(0) scale(.99); }
+
+        .btn-outline {
+            background: #fff;
+            color: #DA291C;
+            font-weight: 700;
+            padding: 14px 24px;
+            border: 2px solid #DA291C;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            font-size: 14px;
+            letter-spacing: .3px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: .15s;
+        }
+        .btn-outline:hover { background: #FFF3E0; }
+        .btn-outline:active { transform: scale(.99); }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: #fff;
+            font-weight: 700;
+            padding: 14px 24px;
+            border: none;
+            border-radius: 999px;
+            box-shadow: 0 8px 24px rgba(37,211,102,.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            font-size: 14px;
+            letter-spacing: .3px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: .2s;
+            text-decoration: none;
+        }
+        .btn-whatsapp:hover {
+            background: #1FB055;
+            transform: translateY(-2px);
+        }
+
+        #toast {
+            position: fixed;
+            bottom: 96px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            z-index: 100;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            opacity: 0;
+            pointer-events: none;
+        }
+        #toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .bg-b24-banner {
+            background: linear-gradient(135deg, #1C2B39 0%, #DA291C 100%);
+        }
+
+        footer.b24-footer {
+            background: #1C2B39;
+            color: #fff;
+        }
+        .nav-btn { color: #8FA3B8; }
+        .nav-btn.active { color: #FF6900; }
+
+        .b24-card {
+            background: #fff;
+            border-radius: 14px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border: 1px solid #E0E0E0;
+            position: relative;
+            overflow: hidden;
+        }
+        .b24-card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0;
+            width: 4px; height: 100%;
+            background: linear-gradient(180deg, #DA291C, #FF6900);
+        }
+
+        body.hide-nav footer.b24-footer { display: none; }
+        body.hide-nav .main-content { padding-bottom: 20px; }
+
+        @keyframes bounceCheck {
+            0%, 100% { transform: translateY(0); }
+            50%      { transform: translateY(-10px); }
+        }
+        .bounce-check { animation: bounceCheck 1.2s infinite; }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .spin { animation: spin .8s linear infinite; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in { animation: fadeIn .3s ease; }
+
+        @keyframes popIn {
+            from { transform: scale(.9); opacity: 0; }
+            to   { transform: scale(1);   opacity: 1; }
+        }
+        .pop-in { animation: popIn .3s cubic-bezier(.34,1.56,.64,1); }
+    </style>
+</head>
+<body class="text-b24-text antialiased">
+
+    <div class="app-container">
+
+        <!-- ===== HEADER ===== -->
+        <header class="bg-white sticky top-0 z-40 border-b border-b24-grayBorder shadow-sm">
+            <div class="flex justify-between items-center px-4 py-2.5">
+                <a href="#" class="flex items-center">
+                    <img src="https://www.banco24horas.com.br/images/v2-logo-banco24horas.png"
+                         alt="Banco24Horas" class="h-7">
+                </a>
+                <div class="flex items-center gap-2" id="header-actions" style="display:none">
+                    <button onclick="btnBell()" class="w-9 h-9 rounded-full flex items-center justify-center text-b24-textSoft hover:bg-gray-100">
+                        <i class="fa-regular fa-bell"></i>
+                    </button>
+                    <button onclick="btnUser()" class="w-9 h-9 rounded-full flex items-center justify-center text-b24-textSoft hover:bg-gray-100">
+                        <i class="fa-solid fa-user"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- ===== TOAST ===== -->
+        <div id="toast" class="bg-b24-darkBlue text-white text-sm font-medium px-5 py-3 rounded-lg shadow-2xl flex items-center w-11/12 max-w-[400px]">
+            <i class="fa-solid fa-circle-check text-b24-orange mr-3 text-lg"></i>
+            <span id="toastMessage">Ação realizada</span>
+        </div>
+
+        <main class="main-content relative">
+
+            <!-- ============================================================
+                 VIEW: LOGIN (SEMPRE PRIMEIRA)
+                 ============================================================ -->
+            <section id="view-login" class="view-section p-4">
+                <div class="flex flex-col items-center justify-center" style="min-height: 75vh;">
+
+                    <img src="https://www.banco24horas.com.br/images/v2-logo-banco24horas.png"
+                         alt="Banco24Horas" class="h-10 mb-6">
+
+                    <div class="text-center mb-8">
+                        <h1 class="text-2xl text-b24-text mb-2">Portal do Parceiro</h1>
+                        <p class="text-sm text-b24-textSoft">Faça login para acessar o painel</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-premium border border-b24-grayBorder w-full max-w-sm">
+                        <div class="mb-4">
+                            <label class="block text-xs font-bold text-b24-text uppercase mb-1">E-mail</label>
+                            <input type="email" id="login-email" placeholder="seu@email.com"
+                                   class="w-full bg-gray-50 border border-b24-grayBorder rounded-xl p-3 text-sm focus:outline-none focus:border-b24-red focus:ring-1 focus:ring-b24-red transition">
+                        </div>
+
+                        <div class="mb-5">
+                            <label class="block text-xs font-bold text-b24-text uppercase mb-1">Senha</label>
+                            <input type="password" id="login-senha" placeholder="••••••••"
+                                   class="w-full bg-gray-50 border border-b24-grayBorder rounded-xl p-3 text-sm focus:outline-none focus:border-b24-red focus:ring-1 focus:ring-b24-red transition">
+                        </div>
+
+                        <button onclick="fazerLogin()" class="btn-primary">
+                            <i class="fa-solid fa-right-to-bracket"></i>
+                            <span>Entrar</span>
+                        </button>
+
+                        <div class="mt-4 text-center">
+                            <a href="#" onclick="event.preventDefault(); mostrarToast('Recuperação em breve')" class="text-xs text-b24-red font-bold">Esqueci minha senha</a>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 flex items-start gap-2 bg-blue-50 p-3 rounded-lg border border-blue-100 max-w-sm">
+                        <i class="fa-solid fa-lock text-blue-500 mt-0.5 text-xs"></i>
+                        <p class="text-[10px] text-blue-800 leading-tight font-medium">
+                            Acesso restrito a parceiros cadastrados. Dados protegidos conforme LGPD.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================
+                 VIEW: CNPJ (APÓS LOGIN)
+                 ============================================================ -->
+            <section id="view-cnpj" class="view-section p-4">
+                <div class="text-center mb-6 pt-4">
+                    <div class="w-16 h-16 bg-b24-light rounded-full flex items-center justify-center text-b24-red text-2xl mx-auto mb-3 shadow-sm">
+                        <i class="fa-solid fa-building-shield"></i>
+                    </div>
+                    <h2 class="text-xl text-b24-text mb-1">Identificação do Parceiro</h2>
+                    <p class="text-sm text-b24-textSoft">Digite o CNPJ do seu estabelecimento para continuar</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-premium border border-b24-grayBorder max-w-sm mx-auto">
+                    <div class="mb-4">
+                        <label class="block text-xs font-bold text-b24-text uppercase mb-2">CNPJ do Estabelecimento</label>
+                        <input type="text" id="cnpj-input" placeholder="00.000.000/0001-00"
+                               inputmode="numeric"
+                               value="51.427.102/0078-08"
+                               class="w-full bg-gray-50 border border-b24-grayBorder rounded-xl p-4 text-base font-mono focus:outline-none focus:border-b24-red focus:ring-1 focus:ring-b24-red transition text-center tracking-wider">
+                    </div>
+
+                    <button onclick="verificarCNPJ()" id="btn-verificar-cnpj" class="btn-primary">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>Verificar CNPJ</span>
+                    </button>
+
+                    <div id="cnpj-loading" class="text-center py-6" style="display:none">
+                        <i class="fa-solid fa-circle-notch spin text-b24-red text-2xl mb-2"></i>
+                        <p class="text-sm text-b24-textSoft">Consultando BrasilAPI...</p>
+                    </div>
+
+                    <div id="cnpj-result" style="display:none" class="mt-4"></div>
+                </div>
+
+                <div class="mt-4 flex items-start gap-2 bg-blue-50 p-3 rounded-lg border border-blue-100 max-w-sm mx-auto">
+                    <i class="fa-solid fa-circle-info text-blue-500 mt-0.5 text-xs"></i>
+                    <p class="text-[10px] text-blue-800 leading-tight font-medium">
+                        Consulta feita via BrasilAPI (dados públicos da Receita Federal).
+                    </p>
+                </div>
+
+                <div class="text-center mt-4">
+                    <a href="#" onclick="event.preventDefault(); fazerLogout()" class="text-xs text-b24-textSoft hover:text-b24-red">
+                        <i class="fa-solid fa-arrow-left mr-1"></i> Sair da conta
+                    </a>
+                </div>
+            </section>
+
+            <!-- ============================================================
+                 VIEW: BOAS-VINDAS
+                 ============================================================ -->
+            <section id="view-boas-vindas" class="view-section p-4">
+                <div class="flex flex-col items-center justify-center" style="min-height: 70vh;">
+                    <div class="w-24 h-24 rounded-full bg-green-100 flex items-center justify-center mb-6 bounce-check">
+                        <i class="fa-solid fa-check text-green-600 text-4xl"></i>
+                    </div>
+                    <h2 class="text-2xl text-b24-text text-center mb-2">Acesso liberado!</h2>
+                    <p class="text-sm text-b24-textSoft text-center mb-4">Seja bem-vindo(a) ao Portal do Parceiro</p>
+                    <p class="text-base font-bold text-b24-red text-center mb-6" id="boas-vindas-empresa"></p>
+                    <div class="flex items-center gap-2 text-b24-textSoft">
+                        <i class="fa-solid fa-circle-notch spin text-sm"></i>
+                        <span class="text-xs">Abrindo o app...</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================
+                 VIEW: INÍCIO
+                 ============================================================ -->
+            <section id="view-inicio" class="view-section p-0">
+
+                <div class="bg-b24-banner px-5 pt-7 pb-12 text-white relative overflow-hidden rounded-b-[2rem]">
+                    <div class="relative z-10">
+                        <p class="text-white/80 text-xs font-medium mb-1 tracking-wide uppercase">Portal do Parceiro</p>
+                        <h2 class="text-2xl mb-4 leading-tight">Seja um <strong class="font-bold">Banco24Horas</strong></h2>
+
+                        <div class="bg-white/10 backdrop-blur-md rounded-xl p-4 border border-white/20 flex justify-between items-center">
+                            <div>
+                                <p class="text-[10px] text-white/70 uppercase tracking-wider font-bold">Status da Conta</p>
+                                <p class="font-bold text-white flex items-center mt-1 text-sm" id="banner-status">
+                                    <i class="fa-solid fa-seedling text-b24-orange text-xs mr-1.5"></i> Nova Conta
+                                </p>
+                            </div>
+                            <button onclick="btnVerDetalhes()" class="bg-white text-b24-redDark text-xs font-bold px-4 py-2 rounded-full hover:bg-gray-100 transition">
+                                Ver Detalhes
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="absolute -bottom-10 -right-10 opacity-10">
+                        <i class="fa-solid fa-money-bill-wave text-9xl"></i>
+                    </div>
+                </div>
+
+                <div class="px-4 -mt-8 relative z-20 space-y-4">
+
+                    <!-- CARD RASTREIO -->
+                    <div onclick="irParaRastreio()" id="card-rastreio"
+                         class="bg-gradient-to-r from-orange-50 to-yellow-50 border border-orange-200 rounded-xl p-4 cursor-pointer hover:shadow-md transition active:scale-[0.98] flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-orange-100 text-b24-orange flex items-center justify-center flex-shrink-0" id="rastreio-icon-wrap">
+                            <i class="fa-solid fa-magnifying-glass" id="rastreio-icon"></i>
+                        </div>
+                        <div class="flex-grow min-w-0">
+                            <h3 class="font-bold text-b24-text text-sm">Rastreio da Conta</h3>
+                            <p class="text-[11px] text-b24-textSoft" id="rastreio-status">Falta R$ 0,01 para verificar</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-b24-orange" id="rastreio-chevron"></i>
+                    </div>
+
+                    <!-- AÇÕES -->
+                    <div class="grid grid-cols-2 gap-3">
+                        <div onclick="btnNovaSolicitacao()" class="bg-white p-4 rounded-xl shadow-card border border-b24-grayBorder flex flex-col cursor-pointer hover:shadow-md transition active:scale-95">
+                            <div class="w-10 h-10 rounded-full bg-b24-light text-b24-red flex items-center justify-center text-lg mb-3">
+                                <i class="fa-solid fa-plus"></i>
+                            </div>
+                            <h3 class="font-bold text-b24-text text-sm">Nova Solicitação</h3>
+                            <p class="text-[11px] text-b24-textSoft mt-0.5">Escolher terminal</p>
+                        </div>
+
+                        <div onclick="btnMinhasSolicitacoes()" class="bg-white p-4 rounded-xl shadow-card border border-b24-grayBorder flex flex-col cursor-pointer hover:shadow-md transition active:scale-95">
+                            <div class="w-10 h-10 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center text-lg mb-3">
+                                <i class="fa-solid fa-clipboard-list"></i>
+                            </div>
+                            <h3 class="font-bold text-b24-text text-sm">Minhas Solicitações</h3>
+                            <p class="text-[11px] text-b24-textSoft mt-0.5">Acompanhe o status</p>
+                        </div>
+
+                        <div onclick="btnComissoes()" class="bg-white p-4 rounded-xl shadow-card border border-b24-grayBorder flex flex-col cursor-pointer hover:shadow-md transition active:scale-95">
+                            <div class="w-10 h-10 rounded-full bg-yellow-50 text-yellow-600 flex items-center justify-center text-lg mb-3">
+                                <i class="fa-solid fa-coins"></i>
+                            </div>
+                            <h3 class="font-bold text-b24-text text-sm">Comissões</h3>
+                            <p class="text-[11px] text-b24-textSoft mt-0.5">Veja seus ganhos</p>
+                        </div>
+
+                        <div onclick="btnSuporte()" class="bg-white p-4 rounded-xl shadow-card border border-b24-grayBorder flex flex-col cursor-pointer hover:shadow-md transition active:scale-95">
+                            <div class="w-10 h-10 rounded-full bg-red-50 text-b24-red flex items-center justify-center text-lg mb-3">
+                                <i class="fa-solid fa-headset"></i>
+                            </div>
+                            <h3 class="font-bold text-b24-text text-sm">Suporte</h3>
+                            <p class="text-[11px] text-b24-textSoft mt-0.5">Fale com a equipe</p>
+                        </div>
+                    </div>
+
+                    <!-- CTA BAR -->
+                    <div class="rounded-xl overflow-hidden shadow-md" style="background: linear-gradient(90deg, #DA291C 0%, #E85A1F 100%);">
+                        <div class="p-4 text-white">
+                            <span class="inline-flex items-center gap-1 bg-white/20 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider mb-2">
+                                🔥 Vagas limitadas por região
+                            </span>
+                            <p class="text-sm font-bold leading-tight mb-3">Ganhe comissão em cada saque do seu estabelecimento</p>
+                            <button onclick="btnComecarCadastro()" class="bg-white text-b24-red px-4 py-2 rounded-full text-xs font-bold w-full">
+                                Começar cadastro →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- VANTAGENS -->
+                    <div class="mb-6">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-xs font-bold text-b24-text uppercase tracking-wider">Vantagens em ser parceiro</h3>
+                            <span onclick="btnVerTodas()" class="text-xs text-b24-red font-bold cursor-pointer">Ver todas</span>
+                        </div>
+                        <div class="flex space-x-3 overflow-x-auto no-scrollbar pb-2">
+                            <div onclick="btnVantagem(1)" class="min-w-[160px] bg-white p-3 rounded-lg shadow-card border border-b24-grayBorder shrink-0 cursor-pointer active:scale-95 transition">
+                                <i class="fa-solid fa-arrow-trend-up text-b24-red text-lg mb-2"></i>
+                                <p class="text-xs font-bold text-b24-text leading-tight">Mais movimento</p>
+                                <p class="text-[10px] text-b24-textSoft mt-1">Clientes que sacam compram</p>
+                            </div>
+                            <div onclick="btnVantagem(2)" class="min-w-[160px] bg-white p-3 rounded-lg shadow-card border border-b24-grayBorder shrink-0 cursor-pointer active:scale-95 transition">
+                                <i class="fa-solid fa-hand-holding-dollar text-b24-red text-lg mb-2"></i>
+                                <p class="text-xs font-bold text-b24-text leading-tight">Renda extra</p>
+                                <p class="text-[10px] text-b24-textSoft mt-1">Comissão por saque</p>
+                            </div>
+                            <div onclick="btnVantagem(3)" class="min-w-[160px] bg-white p-3 rounded-lg shadow-card border border-b24-grayBorder shrink-0 cursor-pointer active:scale-95 transition">
+                                <i class="fa-solid fa-shield-halved text-b24-red text-lg mb-2"></i>
+                                <p class="text-xs font-bold text-b24-text leading-tight">Segurança total</p>
+                                <p class="text-[10px] text-b24-textSoft mt-1">Monitoramento 24h</p>
+                            </div>
+                            <div onclick="btnVantagem(4)" class="min-w-[160px] bg-white p-3 rounded-lg shadow-card border border-b24-grayBorder shrink-0 cursor-pointer active:scale-95 transition">
+                                <i class="fa-solid fa-bolt text-b24-red text-lg mb-2"></i>
+                                <p class="text-xs font-bold text-b24-text leading-tight">Análise em 48h</p>
+                                <p class="text-[10px] text-b24-textSoft mt-1">Instalação gratuita</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================
+                 VIEW: RASTREIO (PIX + ENVIO WHATSAPP)
+                 ============================================================ -->
+            <section id="view-rastreio" class="view-section p-4">
+                <div class="flex items-center space-x-3 mb-6">
+                    <button onclick="navigateTo('view-inicio')" class="w-8 h-8 flex items-center justify-center rounded-full bg-white shadow-sm border border-b24-grayBorder text-b24-textSoft hover:bg-gray-50">
+                        <i class="fa-solid fa-arrow-left text-sm"></i>
+                    </button>
+                    <h2 class="text-xl text-b24-text">Rastreio da Conta</h2>
+                </div>
+
+                <!-- ESTADO 1: PENDENTE (ainda não enviou comprovante) -->
+                <div id="rastreio-pending">
+                    <div class="bg-orange-50 border border-orange-200 rounded-xl p-4 mb-5 flex items-start gap-3">
+                        <i class="fa-solid fa-triangle-exclamation text-b24-orange text-xl mt-0.5"></i>
+                        <div>
+                            <h3 class="font-bold text-b24-text text-sm">Falta uma etapa para liberar</h3>
+                            <p class="text-xs text-b24-textSoft mt-1">Pague <strong>R$ 0,01</strong> e envie o comprovante para verificação. <strong class="text-green-600">Será reembolsado.</strong></p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl shadow-premium border border-b24-grayBorder">
+                        <p class="text-sm text-b24-textSoft mb-4 text-center">Faça um PIX de <strong class="text-b24-red">R$ 0,01</strong> para o CNPJ do Banco24Horas:</p>
+
+                        <div class="bg-gray-50 border-2 border-dashed border-b24-red rounded-xl p-4 mb-4 text-center">
+                            <p class="text-[10px] font-bold text-b24-textSoft uppercase mb-1">CNPJ para PIX</p>
+                            <p class="text-lg font-mono font-bold text-b24-text tracking-wider">51.427.102/0078-08</p>
+                            <p class="text-[10px] text-b24-textSoft mt-1">Banco24Horas · Tecban</p>
+                        </div>
+
+                        <button onclick="copiarPIX()" id="btn-copiar-pix" class="btn-primary mb-3">
+                            <i class="fa-regular fa-copy"></i>
+                            <span id="btn-copiar-pix-text">Copiar CNPJ</span>
+                        </button>
+
+                        <div id="pix-message" style="display:none" class="bg-green-50 border border-green-200 rounded-xl p-4 mb-3 fade-in">
+                            <p class="text-xs text-green-800 leading-relaxed">
+                                <strong>✅ CNPJ copiado!</strong><br>
+                                Faça o PIX de <strong>R$ 0,01</strong> de qualquer uma de suas contas. Depois clique em <strong>"Já fiz o PIX"</strong> para enviar o comprovante.
+                            </p>
+                        </div>
+
+                        <button onclick="jaFizPIX()" id="btn-ja-fiz-pix" style="display:none" class="btn-primary mb-3">
+                            <i class="fa-solid fa-check"></i>
+                            <span>Já fiz o PIX</span>
+                        </button>
+
+                        <p class="text-[10px] text-b24-textSoft text-center mt-4 leading-relaxed">
+                            <i class="fa-solid fa-lock mr-1"></i>
+                            O valor é devolvido automaticamente após a confirmação.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- ESTADO 2: AGUARDANDO VERIFICAÇÃO MANUAL (já enviou comprovante) -->
+                <div id="rastreio-waiting" style="display:none">
+                    <div class="bg-blue-50 border-2 border-blue-300 rounded-2xl p-6 text-center mb-4">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <i class="fa-solid fa-clock text-blue-600 text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg text-b24-text mb-2">Aguardando verificação</h3>
+                        <p class="text-sm text-b24-textSoft">Nossa equipe está analisando seu comprovante. Você será notificado pelo WhatsApp.</p>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl shadow-premium border border-b24-grayBorder">
+                        <p class="text-xs text-b24-textSoft text-center mb-4">
+                            Ainda não enviou o comprovante? Clique abaixo para enviar:
+                        </p>
+
+                        <a href="https://wa.me/5511957205930?text=Ol%C3%A1!%20Fiz%20o%20PIX%20de%20R%24%200%2C01%20e%20vou%20enviar%20o%20comprovante%20para%20verifica%C3%A7%C3%A3o%20do%20Portal%20do%20Parceiro%20Banco24Horas."
+                           target="_blank" rel="noopener noreferrer"
+                           class="btn-whatsapp mb-3">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>Enviar comprovante pelo WhatsApp</span>
+                        </a>
+
+                        <div class="bg-gray-50 border border-b24-grayBorder rounded-xl p-3 mb-3">
+                            <p class="text-[10px] text-b24-textSoft text-center">
+                                <strong>WhatsApp:</strong> (11) 95720-5930
+                            </p>
+                        </div>
+
+                        <p class="text-[10px] text-b24-textSoft text-center leading-relaxed">
+                            <i class="fa-solid fa-circle-info mr-1"></i>
+                            A verificação é <strong>manual</strong>. Após confirmarmos seu PIX, seu acesso será liberado.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- ESTADO 3: VERIFICADO -->
+                <div id="rastreio-verified" style="display:none">
+                    <div class="bg-green-50 border border-green-200 rounded-2xl p-6 text-center">
+                        <div class="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-4">
+                            <i class="fa-solid fa-check text-green-600 text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl text-b24-text mb-2">Conta Verificada!</h3>
+                        <p class="text-sm text-b24-textSoft mb-6">Sua conta está ativa e todos os recursos foram liberados.</p>
+                        <button onclick="navigateTo('view-inicio')" class="btn-primary">
+                            <i class="fa-solid fa-house"></i>
+                            <span>Voltar ao Início</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================
+                 VIEW: ENVIAR COMPROVANTE (após clicar "Já fiz o PIX")
+                 ============================================================ -->
+            <section id="view-comprovante" class="view-section p-4">
+                <div class="flex items-center space-x-3 mb-6">
+                    <button onclick="navigateTo('view-rastreio')" class="w-8 h-8 flex items-center justify-center rounded-full bg-white shadow-sm border border-b24-grayBorder text-b24-textSoft hover:bg-gray-50">
+                        <i class="fa-solid fa-arrow-left text-sm"></i>
+                    </button>
+                    <h2 class="text-xl text-b24-text">Enviar Comprovante</h2>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-premium border border-b24-grayBorder">
+
+                    <div class="text-center mb-5">
+                        <div class="w-16 h-16 bg-green-100 rounded-full mx-auto flex items-center justify-center mb-3">
+                            <i class="fa-brands fa-whatsapp text-green-600 text-3xl"></i>
+                        </div>
+                        <h3 class="text-lg text-b24-text mb-2">Verificação manual</h3>
+                        <p class="text-sm text-b24-textSoft">Para confirmar seu PIX, envie o comprovante pelo WhatsApp. Nossa equipe verifica e libera seu acesso.</p>
+                    </div>
+
+                    <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-4 mb-4">
+                        <p class="text-xs text-yellow-900 font-bold mb-2">
+                            <i class="fa-solid fa-list-check mr-1"></i> O que enviar no WhatsApp:
+                        </p>
+                        <ul class="text-xs text-yellow-900 space-y-1 pl-5 list-disc">
+                            <li>Comprovante do PIX de R$ 0,01</li>
+                            <li>CNPJ do estabelecimento</li>
+                            <li>Nome do responsável</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-gray-50 border-2 border-dashed border-b24-red rounded-xl p-3 mb-4 text-center">
+                        <p class="text-[10px] font-bold text-b24-textSoft uppercase mb-1">CNPJ do PIX (caso precise)</p>
+                        <p class="text-base font-mono font-bold text-b24-text tracking-wider">51.427.102/0078-08</p>
+                    </div>
+
+                    <a href="https://wa.me/5511957205930?text=Ol%C3%A1!%20Fiz%20o%20PIX%20de%20R%24%200%2C01%20e%20vou%20enviar%20o%20comprovante%20para%20verifica%C3%A7%C3%A3o%20do%20Portal%20do%20Parceiro%20Banco24Horas."
+                       target="_blank" rel="noopener noreferrer"
+                       onclick="marcarWhatsAppEnviado()"
+                       class="btn-whatsapp mb-3">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>Enviar comprovante pelo WhatsApp</span>
+                    </a>
+
+                    <div id="whatsapp-sent-msg" style="display:none" class="bg-blue-50 border border-blue-200 rounded-xl p-4 fade-in">
+                        <p class="text-xs text-blue-800 leading-relaxed">
+                            <i class="fa-solid fa-clock mr-1"></i>
+                            <strong>Aguardando análise manual</strong><br>
+                            Nossa equipe irá verificar seu comprovante em até 24h úteis. Você receberá a confirmação pelo WhatsApp <strong>(11) 95720-5930</strong>.
+                        </p>
+                    </div>
+
+                    <p class="text-[10px] text-b24-textSoft text-center mt-4 leading-relaxed">
+                        <i class="fa-solid fa-lock mr-1"></i>
+                        A verificação do PIX é feita manualmente pela nossa equipe.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ============================================================
+                 VIEW: CATÁLOGO
+                 ============================================================ -->
+            <section id="view-catalogo" class="view-section space-y-4 p-4">
+                <div class="flex items-center justify-between mb-2">
+                    <div class="flex items-center space-x-3">
+                        <button onclick="navigateTo('view-inicio')" class="w-8 h-8 flex items-center justify-center rounded-full bg-white shadow-sm border border-b24-grayBorder text-b24-textSoft hover:bg-gray-50">
+                            <i class="fa-solid fa-arrow-left text-sm"></i>
+                        </button>
+                        <h2 class="text-xl text-b24-text">Modelos de Terminal</h2>
+                    </div>
+                    <button onclick="btnFiltro()" class="text-b24-textSoft hover:text-b24-red"><i class="fa-solid fa-filter"></i></button>
+                </div>
+
+                <div class="flex space-x-2 overflow-x-auto no-scrollbar pb-1">
+                    <button onclick="btnFiltroCategoria('todos', this)" class="px-4 py-2 bg-b24-darkBlue text-white rounded-full text-xs font-bold whitespace-nowrap shadow-sm">Todos</button>
+                    <button onclick="btnFiltroCategoria('padrao', this)" class="px-4 py-2 bg-white border border-b24-grayBorder text-b24-textSoft rounded-full text-xs font-bold whitespace-nowrap shadow-sm hover:bg-gray-50">Padrão</button>
+                    <button onclick="btnFiltroCategoria('compacto', this)" class="px-4 py-2 bg-white border border-b24-grayBorder text-b24-textSoft rounded-full text-xs font-bold whitespace-nowrap shadow-sm hover:bg-gray-50">Compacto</button>
+                    <button onclick="btnFiltroCategoria('premium', this)" class="px-4 py-2 bg-white border border-b24-grayBorder text-b24-textSoft rounded-full text-xs font-bold whitespace-nowrap shadow-sm hover:bg-gray-50">Premium</button>
+                    <button onclick="btnFiltroCategoria('24h', this)" class="px-4 py-2 bg-white border border-b24-grayBorder text-b24-textSoft rounded-full text-xs font-bold whitespace-nowrap shadow-sm hover:bg-gray-50">24h</button>
+                </div>
+
+                <div class="space-y-3" id="catalogo-lista"></div>
+            </section>
+
+            <!-- ============================================================
+                 VIEW: MONTE O PEDIDO
+                 ============================================================ -->
+            <section id="view-monte-pedido" class="view-section p-4">
+                <div class="flex items-center space-x-3 mb-4">
+                    <button onclick="navigateTo('view-catalogo')" class="w-8 h-8 flex items-center justify-center rounded-full bg-white shadow-sm border border-b24-grayBorder text-b24-textSoft hover:bg-gray-50">
+                        <i class="fa-solid fa-arrow-left text-sm"></i>
+                    </button>
+                    <h2 class="text-xl text-b24-text">Detalhes da Solicitação</h2>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl shadow-premium border border-b24-grayBorder">
+                    <div class="flex items-center space-x-4 mb-6">
+                        <div class="w-20 h-24 bg-gray-50 rounded-xl flex items-center justify-center p-2 border border-b24-grayBorder flex-shrink-0">
+                            <img id="pedido-produto-img" src="" alt="Terminal" class="max-w-full max-h-full object-contain">
+                        </div>
+                        <div>
+                            <span id="pedido-produto-tag" class="text-[10px] font-bold uppercase tracking-wider text-b24-red bg-b24-light px-2 py-0.5 rounded inline-block mb-1">MODELO</span>
+                            <h3 id="pedido-produto-nome" class="text-lg text-b24-text leading-tight">Terminal</h3>
+                            <p id="pedido-produto-desc" class="text-xs text-b24-textSoft mt-1">Descrição</p>
+                            <p class="text-sm font-bold text-b24-red mt-2">Comissão sob consulta</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 rounded-xl p-4 border border-b24-grayBorder mb-5">
+                        <label class="font-bold text-b24-text text-sm mb-3 block">Quantidade de Terminais</label>
+                        <div class="flex items-center justify-between bg-white p-1.5 rounded-lg border border-b24-grayBorder">
+                            <button onclick="alterarQtd(-1)" class="w-12 h-10 flex items-center justify-center bg-gray-50 rounded-md text-b24-textSoft hover:bg-gray-100 font-bold text-xl transition">-</button>
+                            <span id="pedido-qtd" class="font-bold text-xl text-b24-text w-16 text-center font-mono">1</span>
+                            <button onclick="alterarQtd(1)" class="w-12 h-10 flex items-center justify-center bg-gray-50 rounded-md text-b24-textSoft hover:bg-gray-100 font-bold text-xl transition">+</button>
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="block text-sm font-bold text-b24-text mb-2">Observação (Opcional)</label>
+                        <textarea id="pedido-obs" rows="2" class="w-full bg-white border border-b24-grayBorder rounded-xl p-3 text-sm focus:outline-none focus:border-b24-red focus:ring-1 focus:ring-b24-red transition" placeholder="Ex: Local de instalação, acessibilidade..."></textarea>
+                    </div>
+
+                    <button onclick="revisarPedido()" class="btn-primary">
+                        <span>Continuar para Revisão</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ============================================================
+                 VIEW: REVISAR PEDIDO
+                 ============================================================ -->
+            <section id="view-revisar-pedido" class="view-section p-4">
+                <div class="flex items-center space-x-3 mb-4">
+                    <button onclick="navigateTo('view-monte-pedido')" class="w-8 h-8 flex items-center justify-center rounded-full bg-white shadow-sm border border-b24-grayBorder text-b24-textSoft hover:bg-gray-50">
+                        <i class="fa-solid fa-arrow-left text-sm"></i>
+                    </button>
+                    <h2 class="text-xl text-b24-text">Resumo da Solicitação</h2>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-premium border border-b24-grayBorder overflow-hidden">
+                    <div class="bg-gray-50 px-5 py-3 border-b border-b24-grayBorder flex justify-between items-center">
+                        <span class="text-xs font-bold text-b24-textSoft uppercase">Solicitação #B24-8492</span>
+                        <span class="text-[10px] font-bold bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full">RASCUNHO</span>
+                    </div>
+
+                    <div class="p-5">
+                        <div class="flex items-center space-x-4 mb-5 border-b border-b24-grayBorder pb-5">
+                            <div class="w-16 h-16 bg-gray-50 rounded-lg flex items-center justify-center p-1 border border-b24-grayBorder flex-shrink-0">
+                                <img id="resumo-produto-img" src="" alt="Terminal" class="max-w-full max-h-full object-contain">
+                            </div>
+                            <div class="flex-grow">
+                                <span id="resumo-produto" class="text-base font-bold text-b24-text block leading-tight">Terminal</span>
+                                <span class="text-xs text-b24-textSoft block mt-1">Quantidade: <span id="resumo-qtd" class="font-bold text-b24-text">1</span> un.</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3 mb-6">
+                            <div class="flex justify-between items-start bg-gray-50 p-3 rounded-lg">
+                                <span class="text-xs font-bold text-b24-textSoft">CNPJ Favorecido</span>
+                                <span class="text-xs font-mono font-bold text-b24-text">51.427.102/0078-08</span>
+                            </div>
+                            <div class="flex justify-between items-start">
+                                <span class="text-xs font-bold text-b24-textSoft">Observações</span>
+                                <span id="resumo-obs" class="text-xs font-medium text-b24-text text-right max-w-[60%]">-</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-b24-grayBorder flex justify-between items-end mb-6">
+                            <div>
+                                <span class="block text-xs font-bold text-b24-textSoft uppercase">Potencial de Comissão</span>
+                                <span class="text-[10px] text-gray-400 leading-none">Sujeito a análise comercial</span>
+                            </div>
+                            <span class="text-lg font-bold text-b24-red">A Combinar</span>
+                        </div>
+
+                        <button onclick="enviarSolicitacao()" id="btnEnviar" class="btn-primary">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Enviar para Comercial</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================
+                 VIEW: MINHAS SOLICITAÇÕES
+                 ============================================================ -->
+            <section id="view-pedidos" class="view-section p-4 h-full flex flex-col">
+                <h2 class="text-xl text-b24-text mb-4">Minhas Solicitações</h2>
+
+                <div class="flex-grow flex flex-col items-center justify-center text-center p-8 bg-white rounded-2xl shadow-card border border-b24-grayBorder">
+                    <div class="text-5xl text-b24-red/40 mb-4">
+                        <i class="fa-solid fa-money-bill-transfer"></i>
+                    </div>
+                    <h3 class="text-lg text-b24-text mb-2">Nenhuma solicitação ainda</h3>
+                    <p class="text-sm text-b24-textSoft mb-6">Quando você fizer sua primeira solicitação de terminal, ela aparecerá aqui.</p>
+
+                    <button onclick="btnNovaSolicitacao()" class="btn-primary" style="width:auto;padding-left:24px;padding-right:24px;">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Nova Solicitação</span>
+                    </button>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- ===== FOOTER ===== -->
+        <footer class="mt-auto b24-footer relative z-50">
+            <div class="px-4 py-2 bg-b24-deepBlue text-[9px] text-white/50 text-center uppercase tracking-wider font-semibold">
+                Portal do Parceiro Banco24Horas
+            </div>
+
+            <nav class="flex justify-around items-center h-[70px] pb-safe">
+                <button onclick="btnNavInicio()" class="nav-btn flex flex-col items-center p-2 w-16 active" data-target="view-inicio">
+                    <i class="fa-solid fa-house text-lg mb-1"></i>
+                    <span class="text-[10px] font-bold">Início</span>
+                </button>
+                <button onclick="btnNavTerminais()" class="nav-btn flex flex-col items-center p-2 w-16" data-target="view-catalogo">
+                    <i class="fa-solid fa-box-open text-lg mb-1"></i>
+                    <span class="text-[10px] font-bold">Terminais</span>
+                </button>
+                <button onclick="btnNavRastreio()" class="nav-btn flex flex-col items-center p-2 w-16" data-target="view-rastreio">
+                    <i class="fa-solid fa-magnifying-glass text-lg mb-1"></i>
+                    <span class="text-[10px] font-bold">Rastreio</span>
+                </button>
+                <button onclick="btnNavConta()" class="nav-btn flex flex-col items-center p-2 w-16">
+                    <i class="fa-solid fa-user-gear text-lg mb-1"></i>
+                    <span class="text-[10px] font-bold">Conta</span>
+                </button>
+            </nav>
+        </footer>
+    </div>
+
+    <!-- ===== ALERT MODAL ===== -->
+    <div id="alert-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,.75); z-index:200; align-items:center; justify-content:center; padding:16px; overflow-y:auto;">
+        <div class="bg-white rounded-2xl p-6 max-w-sm w-full text-center pop-in" style="max-height:95vh; overflow-y:auto;">
+
+            <!-- ESTADO 1: PENDENTE (não enviou comprovante) -->
+            <div id="alert-state-pending">
+                <div class="w-14 h-14 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i class="fa-solid fa-triangle-exclamation text-b24-orange text-xl"></i>
+                </div>
+                <h3 class="text-base font-bold text-b24-text mb-1">Verificação necessária</h3>
+                <p class="text-xs text-b24-textSoft mb-4">Faça o PIX de R$ 0,01 para liberar. <strong class="text-green-600">Será reembolsado.</strong></p>
+
+                <div class="bg-gray-50 border-2 border-dashed border-b24-red rounded-xl p-3 mb-3">
+                    <p class="text-[10px] font-bold text-b24-textSoft uppercase mb-1">CNPJ para PIX</p>
+                    <p class="text-base font-mono font-bold text-b24-text tracking-wider">51.427.102/0078-08</p>
+                    <p class="text-[10px] text-b24-textSoft mt-0.5">Banco24Horas · Tecban</p>
+                </div>
+
+                <button onclick="copiarPIXAlerta()" id="btn-copiar-pix-alert" class="btn-primary mb-2" style="padding: 12px 20px; font-size: 13px;">
+                    <i class="fa-regular fa-copy"></i>
+                    <span id="btn-copiar-pix-alert-text">Copiar CNPJ</span>
+                </button>
+
+                <div id="pix-message-alert" style="display:none" class="bg-green-50 border border-green-200 rounded-xl p-3 mb-2 fade-in text-left">
+                    <p class="text-[11px] text-green-800 leading-relaxed">
+                        <strong>✅ CNPJ copiado!</strong> Faça o PIX de <strong>R$ 0,01</strong> de qualquer uma de suas contas. Depois clique em <strong>"Já fiz o PIX"</strong>.
+                    </p>
+                </div>
+
+                <button onclick="jaFizPIXAlerta()" id="btn-ja-fiz-pix-alert" style="display:none" class="btn-primary mb-2" style="padding: 12px 20px; font-size: 13px;">
+                    <i class="fa-solid fa-check"></i>
+                    <span>Já fiz o PIX</span>
+                </button>
+
+                <button onclick="fecharAlerta()" class="text-xs text-b24-textSoft hover:text-b24-red mt-2 py-1">
+                    Fechar
+                </button>
+            </div>
+
+            <!-- ESTADO 2: AGUARDANDO ANÁLISE (enviou comprovante) -->
+            <div id="alert-state-waiting" style="display:none">
+                <div class="w-14 h-14 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i class="fa-solid fa-clock text-blue-600 text-xl"></i>
+                </div>
+                <h3 class="text-base font-bold text-b24-text mb-1">Aguardando verificação</h3>
+                <p class="text-xs text-b24-textSoft mb-4">Nossa equipe está analisando seu comprovante. Você será notificado pelo WhatsApp.</p>
+
+                <a href="https://wa.me/5511957205930?text=Ol%C3%A1!%20Fiz%20o%20PIX%20de%20R%24%200%2C01%20e%20vou%20enviar%20o%20comprovante%20para%20verifica%C3%A7%C3%A3o%20do%20Portal%20do%20Parceiro%20Banco24Horas."
+                   target="_blank" rel="noopener noreferrer"
+                   class="btn-whatsapp mb-2" style="padding: 12px 20px; font-size: 13px;">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>Enviar comprovante</span>
+                </a>
+
+                <button onclick="fecharAlerta()" class="text-xs text-b24-textSoft hover:text-b24-red mt-2 py-1">
+                    Fechar
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        /* =====================================================
+           ESTADO GLOBAL
+           ===================================================== */
+        let loggedIn     = false;
+        let cnpjVerified = false;
+        let appVerified  = false;
+        let pixCopiado   = false;
+        let pixEnviado   = false;
+        let filtroAtual  = 'todos';
+
+        const PIX_CNPJ = '51.427.102/0078-08';
+
+        const LS = {
+            login:      'b24_logged_in',
+            cnpj:       'b24_cnpj_data',
+            verified:   'b24_verificado',
+            pixCopied:  'b24_pix_copiado',
+            pixSent:    'b24_pix_enviado'
+        };
+
+        /* =====================================================
+           PRODUTOS
+           ===================================================== */
+        const produtos = [
+            { id: 1, nome: "Banco24Horas Padrão", desc: "Terminal padrão para comércios de médio e grande porte.", tag: "MAIS VENDIDO", cat: "padrao", cor: "DA291C", imagem: "https://www.banco24horas.com.br/images/atm-proc-500.png", comissao: "Até R$ 2,00 / saque" },
+            { id: 2, nome: "Banco24Horas Compacto", desc: "Modelo compacto, ideal para pequenos comércios.", tag: "COMPACTO", cat: "compacto", cor: "FF6900", imagem: "https://www.banco24horas.com.br/images/atm-proc-500.png", comissao: "Até R$ 1,80 / saque" },
+            { id: 3, nome: "Banco24Horas Acessível", desc: "Modelo com acessibilidade para pessoas com deficiência.", tag: "ACESSÍVEL", cat: "padrao", cor: "1C2B39", imagem: "https://www.banco24horas.com.br/images/atm-proc-500.png", comissao: "Até R$ 2,50 / saque" },
+            { id: 4, nome: "Banco24Horas Premium", desc: "Terminal premium com tela touch e maior capacidade.", tag: "PREMIUM", cat: "premium", cor: "B71C10", imagem: "https://www.banco24horas.com.br/images/atm-proc-500.png", comissao: "Até R$ 2,80 / saque" },
+            { id: 5, nome: "Banco24Horas 24h", desc: "Terminal externo 24 horas para locais de alta circulação.", tag: "24H", cat: "24h", cor: "131E28", imagem: "https://www.banco24horas.com.br/images/atm-proc-500.png", comissao: "Até R$ 2,30 / saque" }
+        ];
+
+        let pedidoAtual = { produto: null, quantidade: 1, observacoes: "" };
+
+        /* =====================================================
+           INIT
+           ===================================================== */
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLogin    = localStorage.getItem(LS.login) === 'true';
+            const savedCnpj     = localStorage.getItem(LS.cnpj);
+            const savedVerified = localStorage.getItem(LS.verified) === 'true';
+            const savedPixCopy  = localStorage.getItem(LS.pixCopied) === '1';
+            const savedPixSent  = localStorage.getItem(LS.pixSent) === '1';
+
+            loggedIn    = savedLogin;
+            pixCopiado  = savedPixCopy;
+            pixEnviado  = savedPixSent;
+            appVerified = savedVerified;
+
+            if (!savedLogin) {
+                navigateTo('view-login');
+            } else if (!savedCnpj) {
+                navigateTo('view-cnpj');
+            } else {
+                cnpjVerified = true;
+                navigateTo('view-inicio');
+            }
+
+            renderizarCatalogo();
+            bindCnpjMask();
+        });
+
+        /* =====================================================
+           LOGIN / LOGOUT
+           ===================================================== */
+        function fazerLogin() {
+            const email = document.getElementById('login-email').value.trim();
+            const senha = document.getElementById('login-senha').value;
+
+            if (!email || !email.includes('@')) {
+                mostrarToast("Digite um e-mail válido");
+                return;
+            }
+            if (!senha || senha.length < 4) {
+                mostrarToast("Senha deve ter pelo menos 4 caracteres");
+                return;
+            }
+
+            loggedIn = true;
+            try { localStorage.setItem(LS.login, 'true'); } catch(e) {}
+
+            mostrarToast("Login realizado!");
+            navigateTo('view-cnpj');
+        }
+
+        function fazerLogout() {
+            loggedIn = false;
+            cnpjVerified = false;
+            appVerified = false;
+            pixCopiado = false;
+            pixEnviado = false;
+            try {
+                localStorage.removeItem(LS.login);
+                localStorage.removeItem(LS.cnpj);
+                localStorage.removeItem(LS.verified);
+                localStorage.removeItem(LS.pixCopied);
+                localStorage.removeItem(LS.pixSent);
+            } catch(e) {}
+            navigateTo('view-login');
+            mostrarToast("Sessão encerrada");
+        }
+
+        /* =====================================================
+           MÁSCARA CNPJ
+           ===================================================== */
+        function bindCnpjMask() {
+            const input = document.getElementById('cnpj-input');
+            if (!input) return;
+            input.addEventListener('input', (e) => {
+                let v = e.target.value.replace(/\D/g, '').slice(0, 14);
+                v = v.replace(/^(\d{2})(\d)/, '$1.$2')
+                     .replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3')
+                     .replace(/\.(\d{3})(\d)/, '.$1/$2')
+                     .replace(/(\d{4})(\d)/, '$1-$2');
+                e.target.value = v;
+            });
+        }
+
+        /* =====================================================
+           VERIFICAÇÃO DE CNPJ (BrasilAPI)
+           ===================================================== */
+        async function verificarCNPJ() {
+            const input = document.getElementById('cnpj-input');
+            const cnpj = input.value.replace(/\D/g, '');
+            if (cnpj.length !== 14) {
+                mostrarToast("Digite um CNPJ válido (14 dígitos)");
+                return;
+            }
+
+            const loading = document.getElementById('cnpj-loading');
+            const result  = document.getElementById('cnpj-result');
+            const btn     = document.getElementById('btn-verificar-cnpj');
+
+            result.style.display = 'none';
+            loading.style.display = 'block';
+            btn.disabled = true;
+            btn.style.opacity = '0.6';
+
+            try {
+                const res = await fetch(`https://brasilapi.com.br/api/cnpj/v1/${cnpj}`);
+                if (!res.ok) throw new Error('CNPJ não encontrado');
+                const data = await res.json();
+
+                loading.style.display = 'none';
+                mostrarResultadoCNPJ(data);
+                salvarCNPJVerificado(data);
+
+            } catch (e) {
+                loading.style.display = 'none';
+                btn.disabled = false;
+                btn.style.opacity = '1';
+                mostrarToast("CNPJ não encontrado. Verifique o número.");
+            }
+        }
+
+        function mostrarResultadoCNPJ(data) {
+            const result = document.getElementById('cnpj-result');
+            const situacao = data.descricao_situacao_cadastral || '—';
+            const ativa = situacao.toUpperCase() === 'ATIVA';
+            const endereco = [data.logradouro, data.numero, data.bairro, data.municipio, data.uf].filter(Boolean).join(', ');
+
+            result.innerHTML = `
+                <div class="bg-green-50 border-2 border-green-400 rounded-xl p-4 fade-in">
+                    <div class="flex items-center justify-center gap-2 mb-3">
+                        <i class="fa-solid fa-circle-check text-green-600 text-xl"></i>
+                        <span class="text-base font-bold text-green-700 tracking-wide">APROVADO</span>
+                    </div>
+                    <h4 class="text-sm font-bold text-b24-text mb-3 text-center">Dados da empresa</h4>
+                    <div class="space-y-1 text-xs">
+                        <div class="flex justify-between gap-2 py-1 border-b border-green-100"><span class="text-b24-textSoft font-bold">Razão social</span><span class="text-b24-text text-right font-bold">${data.razao_social || '—'}</span></div>
+                        <div class="flex justify-between gap-2 py-1 border-b border-green-100"><span class="text-b24-textSoft font-bold">Nome fantasia</span><span class="text-b24-text text-right">${data.nome_fantasia || '—'}</span></div>
+                        <div class="flex justify-between gap-2 py-1 border-b border-green-100"><span class="text-b24-textSoft font-bold">Situação</span><span class="text-b24-text text-right ${ativa ? 'text-green-700 font-bold' : 'text-red-700 font-bold'}">${situacao}</span></div>
+                        <div class="flex justify-between gap-2 py-1 border-b border-green-100"><span class="text-b24-textSoft font-bold">CNAE</span><span class="text-b24-text text-right">${data.cnae_fiscal_descricao || '—'}</span></div>
+                        <div class="flex justify-between gap-2 py-1 border-b border-green-100"><span class="text-b24-textSoft font-bold">Endereço</span><span class="text-b24-text text-right">${endereco || '—'}</span></div>
+                        <div class="flex justify-between gap-2 py-1"><span class="text-b24-textSoft font-bold">Telefone</span><span class="text-b24-text text-right">${data.ddd_telefone_1 || '—'}</span></div>
+                    </div>
+                    <div class="mt-4 text-center text-xs text-green-700 font-bold flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-circle-notch spin"></i>
+                        Acesso liberado em instantes...
+                    </div>
+                </div>
+            `;
+            result.style.display = 'block';
+        }
+
+        function salvarCNPJVerificado(data) {
+            try {
+                localStorage.setItem(LS.cnpj, JSON.stringify({
+                    cnpj: data.cnpj,
+                    razao_social: data.razao_social,
+                    nome_fantasia: data.nome_fantasia,
+                    municipio: data.municipio,
+                    uf: data.uf
+                }));
+            } catch (e) {}
+            cnpjVerified = true;
+
+            setTimeout(() => {
+                const nome = data.nome_fantasia || data.razao_social || '';
+                document.getElementById('boas-vindas-empresa').innerText = nome;
+                navigateTo('view-boas-vindas');
+                setTimeout(() => {
+                    navigateTo('view-inicio');
+                }, 2600);
+            }, 1600);
+        }
+
+        /* =====================================================
+           NAVEGAÇÃO
+           ===================================================== */
+        function navigateTo(viewId) {
+            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+            const target = document.getElementById(viewId);
+            if (target) {
+                target.classList.add('active');
+                document.querySelector('.main-content').scrollTop = 0;
+            }
+
+            const onboarding = (viewId === 'view-login' || viewId === 'view-cnpj' || viewId === 'view-boas-vindas');
+            if (onboarding) {
+                document.body.classList.add('hide-nav');
+                document.getElementById('header-actions').style.display = 'none';
+            } else {
+                document.body.classList.remove('hide-nav');
+                document.getElementById('header-actions').style.display = 'flex';
+            }
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.target === viewId) btn.classList.add('active');
+                else btn.classList.remove('active');
+            });
+
+            updateVerificationUI();
+            updatePixUI();
+            updateWhatsAppSentUI();
+        }
+
+        /* =====================================================
+           ATUALIZAÇÃO VISUAL
+           ===================================================== */
+        function updateVerificationUI() {
+            /* Banner status */
+            const bannerStatus = document.getElementById('banner-status');
+            if (bannerStatus) {
+                if (appVerified) {
+                    bannerStatus.innerHTML = '<i class="fa-solid fa-circle-check text-b24-orange text-xs mr-1.5"></i> Conta Verificada';
+                } else if (pixEnviado) {
+                    bannerStatus.innerHTML = '<i class="fa-solid fa-clock text-b24-orange text-xs mr-1.5"></i> Aguardando Análise';
+                } else {
+                    bannerStatus.innerHTML = '<i class="fa-solid fa-seedling text-b24-orange text-xs mr-1.5"></i> Nova Conta';
+                }
+            }
+
+            /* Rastreio card */
+            const statusEl = document.getElementById('rastreio-status');
+            const cardEl   = document.getElementById('card-rastreio');
+            const iconEl   = document.getElementById('rastreio-icon');
+            const chevEl   = document.getElementById('rastreio-chevron');
+            const wrapEl   = document.getElementById('rastreio-icon-wrap');
+
+            if (statusEl && cardEl) {
+                if (appVerified) {
+                    statusEl.textContent = '✅ Conta verificada';
+                    cardEl.className = 'bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 rounded-xl p-4 cursor-pointer hover:shadow-md transition active:scale-[0.98] flex items-center gap-3';
+                    if (wrapEl) wrapEl.className = 'w-10 h-10 rounded-full bg-green-100 text-green-600 flex items-center justify-center flex-shrink-0';
+                    if (iconEl) iconEl.className = 'fa-solid fa-circle-check';
+                    if (chevEl) chevEl.className = 'fa-solid fa-chevron-right text-green-600';
+                } else if (pixEnviado) {
+                    statusEl.textContent = 'Aguardando verificação manual';
+                    cardEl.className = 'bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-xl p-4 cursor-pointer hover:shadow-md transition active:scale-[0.98] flex items-center gap-3';
+                    if (wrapEl) wrapEl.className = 'w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center flex-shrink-0';
+                    if (iconEl) iconEl.className = 'fa-solid fa-clock';
+                    if (chevEl) chevEl.className = 'fa-solid fa-chevron-right text-blue-600';
+                } else {
+                    statusEl.textContent = 'Falta R$ 0,01 para verificar';
+                    cardEl.className = 'bg-gradient-to-r from-orange-50 to-yellow-50 border border-orange-200 rounded-xl p-4 cursor-pointer hover:shadow-md transition active:scale-[0.98] flex items-center gap-3';
+                    if (wrapEl) wrapEl.className = 'w-10 h-10 rounded-full bg-orange-100 text-b24-orange flex items-center justify-center flex-shrink-0';
+                    if (iconEl) iconEl.className = 'fa-solid fa-magnifying-glass';
+                    if (chevEl) chevEl.className = 'fa-solid fa-chevron-right text-b24-orange';
+                }
+            }
+
+            /* Rastreio states */
+            const rPending  = document.getElementById('rastreio-pending');
+            const rWaiting  = document.getElementById('rastreio-waiting');
+            const rVerified = document.getElementById('rastreio-verified');
+
+            if (rPending && rWaiting && rVerified) {
+                rPending.style.display  = 'none';
+                rWaiting.style.display  = 'none';
+                rVerified.style.display = 'none';
+
+                if (appVerified) {
+                    rVerified.style.display = 'block';
+                } else if (pixEnviado) {
+                    rWaiting.style.display = 'block';
+                } else {
+                    rPending.style.display = 'block';
+                }
+            }
+
+            /* Alert modal states */
+            const aPending = document.getElementById('alert-state-pending');
+            const aWaiting = document.getElementById('alert-state-waiting');
+            if (aPending && aWaiting) {
+                if (pixEnviado || appVerified) {
+                    aPending.style.display = 'none';
+                    aWaiting.style.display = 'block';
+                } else {
+                    aPending.style.display = 'block';
+                    aWaiting.style.display = 'none';
+                }
+            }
+        }
+
+        function updatePixUI() {
+            const copied = pixCopiado || localStorage.getItem(LS.pixCopied) === '1';
+
+            /* Rastreio pending */
+            const rBtn = document.getElementById('btn-copiar-pix');
+            const rTxt = document.getElementById('btn-copiar-pix-text');
+            const rMsg = document.getElementById('pix-message');
+            const rJa  = document.getElementById('btn-ja-fiz-pix');
+            if (rBtn && rTxt && rMsg && rJa) {
+                if (copied) {
+                    rBtn.style.background = '#1E8E3E';
+                    rTxt.textContent = 'CNPJ Copiado ✓';
+                    rMsg.style.display = 'block';
+                    rJa.style.display = 'flex';
+                } else {
+                    rBtn.style.background = '';
+                    rTxt.textContent = 'Copiar CNPJ';
+                    rMsg.style.display = 'none';
+                    rJa.style.display = 'none';
+                }
+            }
+
+            /* Alert modal pending */
+            const aBtn = document.getElementById('btn-copiar-pix-alert');
+            const aTxt = document.getElementById('btn-copiar-pix-alert-text');
+            const aMsg = document.getElementById('pix-message-alert');
+            const aJa  = document.getElementById('btn-ja-fiz-pix-alert');
+            if (aBtn && aTxt && aMsg && aJa) {
+                if (copied) {
+                    aBtn.style.background = '#1E8E3E';
+                    aTxt.textContent = 'Copiado ✓';
+                    aMsg.style.display = 'block';
+                    aJa.style.display = 'flex';
+                } else {
+                    aBtn.style.background = '';
+                    aTxt.textContent = 'Copiar CNPJ';
+                    aMsg.style.display = 'none';
+                    aJa.style.display = 'none';
+                }
+            }
+        }
+
+        function updateWhatsAppSentUI() {
+            const msg = document.getElementById('whatsapp-sent-msg');
+            if (msg && pixEnviado) {
+                msg.style.display = 'block';
+            }
+        }
+
+        /* =====================================================
+           ALERT MODAL
+           ===================================================== */
+        function mostrarAlerta() {
+            document.getElementById('alert-modal').style.display = 'flex';
+            updateVerificationUI();
+            updatePixUI();
+        }
+
+        function fecharAlerta() {
+            document.getElementById('alert-modal').style.display = 'none';
+        }
+
+        document.getElementById('alert-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'alert-modal') fecharAlerta();
+        });
+
+        /* =====================================================
+           BLOQUEIO — TODOS OS BOTÕES
+           ===================================================== */
+        function bloquearSeNaoVerificado() {
+            if (appVerified) return false;
+            mostrarAlerta();
+            return true;
+        }
+
+        /* =====================================================
+           BOTÕES
+           ===================================================== */
+        function btnBell()             { if (bloquearSeNaoVerificado()) return; mostrarToast("Nenhuma notificação"); }
+        function btnUser()             { if (bloquearSeNaoVerificado()) return; mostrarToast("Perfil — em breve"); }
+        function btnVerDetalhes()      { if (bloquearSeNaoVerificado()) return; navigateTo('view-rastreio'); }
+        function btnNovaSolicitacao()  { if (bloquearSeNaoVerificado()) return; navigateTo('view-catalogo'); }
+        function btnMinhasSolicitacoes(){ if (bloquearSeNaoVerificado()) return; navigateTo('view-pedidos'); }
+        function btnComissoes()        { if (bloquearSeNaoVerificado()) return; mostrarToast("Comissões — em breve"); }
+        function btnSuporte()          { if (bloquearSeNaoVerificado()) return; mostrarToast("Suporte: (11) 95720-5930"); }
+        function btnComecarCadastro()  { if (bloquearSeNaoVerificado()) return; navigateTo('view-catalogo'); }
+        function btnVerTodas()         { if (bloquearSeNaoVerificado()) return; navigateTo('view-catalogo'); }
+        function btnVantagem(n)        { if (bloquearSeNaoVerificado()) return; mostrarToast("Vantagem " + n); }
+        function btnFiltro()           { if (bloquearSeNaoVerificado()) return; mostrarToast("Filtros em breve"); }
+        function btnNavInicio()        { navigateTo('view-inicio'); }
+        function btnNavTerminais()     { if (bloquearSeNaoVerificado()) return; navigateTo('view-catalogo'); }
+        function btnNavRastreio()      { if (bloquearSeNaoVerificado()) return; navigateTo('view-rastreio'); }
+        function btnNavConta()         { if (bloquearSeNaoVerificado()) return; mostrarToast("Conta — em breve"); }
+
+        function btnFiltroCategoria(cat, el) {
+            if (bloquearSeNaoVerificado()) return;
+            filtroAtual = cat;
+            document.querySelectorAll('#view-catalogo .flex.space-x-2 button').forEach(b => {
+                b.className = 'px-4 py-2 bg-white border border-b24-grayBorder text-b24-textSoft rounded-full text-xs font-bold whitespace-nowrap shadow-sm hover:bg-gray-50';
+            });
+            if (el) el.className = 'px-4 py-2 bg-b24-darkBlue text-white rounded-full text-xs font-bold whitespace-nowrap shadow-sm';
+            renderizarCatalogo();
+        }
+
+        function irParaRastreio() {
+            if (bloquearSeNaoVerificado()) return;
+            navigateTo('view-rastreio');
+        }
+
+        /* =====================================================
+           CATÁLOGO
+           ===================================================== */
+        function renderizarCatalogo() {
+            const container = document.getElementById('catalogo-lista');
+            if (!container) return;
+            container.innerHTML = '';
+
+            const lista = filtroAtual === 'todos'
+                ? produtos
+                : produtos.filter(p => p.cat === filtroAtual);
+
+            lista.forEach(prod => {
+                const fallback = `https://placehold.co/160x240/${prod.cor}/FFFFFF/png?text=${encodeURIComponent(prod.tag)}&font=montserrat`;
+
+                const card = document.createElement('div');
+                card.className = "bg-white p-3 rounded-xl shadow-card border border-b24-grayBorder flex items-center mb-3 cursor-pointer hover:shadow-md transition active:scale-[0.98] b24-card";
+                card.onclick = () => selecionarProduto(prod.id);
+
+                card.innerHTML = `
+                    <div class="w-20 h-24 bg-gray-50 rounded-lg flex items-center justify-center p-2 mr-4 ml-2 flex-shrink-0 border border-b24-grayBorder relative overflow-hidden">
+                        <img src="${prod.imagem}" alt="${prod.nome}" class="max-w-full max-h-full object-contain" onerror="this.onerror=null; this.src='${fallback}';">
+                    </div>
+                    <div class="flex-grow py-1">
+                        <span class="text-[9px] font-bold uppercase tracking-widest text-b24-red bg-b24-light px-2 py-0.5 rounded inline-block mb-1">${prod.tag}</span>
+                        <h3 class="font-bold text-b24-text text-sm leading-tight">${prod.nome}</h3>
+                        <p class="text-[10px] text-b24-textSoft mt-0.5 leading-snug line-clamp-2">${prod.desc}</p>
+                        <div class="mt-2 flex items-center justify-between">
+                            <span class="text-[10px] font-bold text-b24-red">${prod.comissao}</span>
+                            <span class="text-xs font-bold text-b24-red uppercase tracking-wide flex items-center">
+                                Solicitar <i class="fa-solid fa-chevron-right ml-1 text-[10px]"></i>
+                            </span>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function selecionarProduto(id) {
+            if (bloquearSeNaoVerificado()) return;
+            const prod = produtos.find(p => p.id === id);
+            if (!prod) return;
+            pedidoAtual.produto = prod;
+            pedidoAtual.quantidade = 1;
+            pedidoAtual.observacoes = "";
+            iniciarPedido();
+        }
+
+        function iniciarPedido() {
+            if (!pedidoAtual.produto) { navigateTo('view-catalogo'); return; }
+            const prod = pedidoAtual.produto;
+            const fallback = `https://placehold.co/160x240/${prod.cor}/FFFFFF/png?text=${encodeURIComponent(prod.tag)}&font=montserrat`;
+
+            const imgEl = document.getElementById('pedido-produto-img');
+            imgEl.src = prod.imagem;
+            imgEl.onerror = function() { this.onerror = null; this.src = fallback; };
+
+            document.getElementById('pedido-produto-tag').innerText = prod.tag;
+            document.getElementById('pedido-produto-nome').innerText = prod.nome;
+            document.getElementById('pedido-produto-desc').innerText = prod.desc;
+            document.getElementById('pedido-qtd').innerText = pedidoAtual.quantidade;
+            document.getElementById('pedido-obs').value = "";
+
+            navigateTo('view-monte-pedido');
+        }
+
+        function alterarQtd(delta) {
+            let q = pedidoAtual.quantidade + delta;
+            if (q < 1) q = 1;
+            if (q > 99) q = 99;
+            pedidoAtual.quantidade = q;
+            document.getElementById('pedido-qtd').innerText = q;
+        }
+
+        function revisarPedido() {
+            pedidoAtual.observacoes = document.getElementById('pedido-obs').value;
+            const prod = pedidoAtual.produto;
+            if (!prod) return;
+            const fallback = `https://placehold.co/160x240/${prod.cor}/FFFFFF/png?text=${encodeURIComponent(prod.tag)}&font=montserrat`;
+
+            const imgEl = document.getElementById('resumo-produto-img');
+            imgEl.src = prod.imagem;
+            imgEl.onerror = function() { this.onerror = null; this.src = fallback; };
+
+            document.getElementById('resumo-produto').innerText = prod.nome;
+            document.getElementById('resumo-qtd').innerText = pedidoAtual.quantidade;
+            document.getElementById('resumo-obs').innerText = pedidoAtual.observacoes || "Nenhuma observação";
+
+            navigateTo('view-revisar-pedido');
+        }
+
+        function enviarSolicitacao() {
+            const btn = document.getElementById('btnEnviar');
+            const original = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch spin"></i> <span>Processando...</span>';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.innerHTML = original;
+                btn.disabled = false;
+                pedidoAtual = { produto: null, quantidade: 1, observacoes: "" };
+                mostrarToast("Solicitação enviada!");
+                navigateTo('view-catalogo');
+            }, 1500);
+        }
+
+        /* =====================================================
+           COPIAR PIX
+           ===================================================== */
+        async function copiarTexto(texto) {
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(texto);
+                    return true;
+                }
+            } catch(e) {}
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = texto;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                const ok = document.execCommand('copy');
+                document.body.removeChild(ta);
+                return ok;
+            } catch(e) { return false; }
+        }
+
+        function marcarPixCopiado() {
+            pixCopiado = true;
+            try { localStorage.setItem(LS.pixCopied, '1'); } catch(e) {}
+            updatePixUI();
+        }
+
+        async function copiarPIX() {
+            const ok = await copiarTexto(PIX_CNPJ);
+            if (!ok) { mostrarToast("Não foi possível copiar. Copie manualmente."); return; }
+            marcarPixCopiado();
+            mostrarToast("CNPJ copiado! Faça o PIX de R$ 0,01.");
+        }
+
+        async function copiarPIXAlerta() {
+            const ok = await copiarTexto(PIX_CNPJ);
+            if (!ok) { mostrarToast("Não foi possível copiar. Copie manualmente."); return; }
+            marcarPixCopiado();
+            mostrarToast("CNPJ copiado! Faça o PIX de R$ 0,01.");
+        }
+
+        /* =====================================================
+           "JÁ FIZ O PIX" → NÃO APROVA. ENVIA PARA WHATSAPP.
+           ===================================================== */
+        function marcarPixEnviado() {
+            pixEnviado = true;
+            try { localStorage.setItem(LS.pixSent, '1'); } catch(e) {}
+            updateVerificationUI();
+            updatePixUI();
+            updateWhatsAppSentUI();
+        }
+
+        function jaFizPIX() {
+            /* Não valida! Só avança para a tela de comprovante */
+            marcarPixEnviado();
+            navigateTo('view-comprovante');
+            mostrarToast("Envie o comprovante pelo WhatsApp para verificação");
+        }
+
+        function jaFizPIXAlerta() {
+            marcarPixEnviado();
+            fecharAlerta();
+            navigateTo('view-comprovante');
+            mostrarToast("Envie o comprovante pelo WhatsApp para verificação");
+        }
+
+        function marcarWhatsAppEnviado() {
+            /* Chamado quando o usuário clica no botão do WhatsApp */
+            marcarPixEnviado();
+            mostrarToast("Enviando para o WhatsApp...");
+        }
+
+        /* =====================================================
+           TOAST
+           ===================================================== */
+        let toastTimer = null;
+        function mostrarToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').innerText = msg;
+            toast.classList.add('show');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove('show'), 4000);
+        }
+
+        /* =====================================================
+           NOTA: A verificação do PIX é MANUAL.
+           Para testar o estado "verificado" no browser, execute:
+           localStorage.setItem('b24_verificado', 'true'); location.reload();
+           ===================================================== */
+    </script>
+</body>
+</html>
